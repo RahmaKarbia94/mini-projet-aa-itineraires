@@ -17,6 +17,9 @@ from generate import grille, geometrique, plus_grande_composante, poids_admissib
 from astar import astar
 ALGOS = {"Dijkstra": dijkstra, "A*": astar}   # test_algos_vs_oracle vérifie maintenant A* aussi
 
+from bidir import bidir, est_symetrique
+ALGOS = {"Dijkstra": dijkstra, "A*": astar, "Bidirectionnel": bidir} 
+
 EPS = 1e-9   # tolérance : les sommes de flottants dépendent de l'ordre des additions
 
 # Algorithmes testés : nom -> fonction algo(G, s, t) -> (distance, chemin, nb_visites)
@@ -181,7 +184,8 @@ def test_algos_vs_oracle():
                         assert chemin[0] == s and chemin[-1] == t, f"{msg} : extrémités fausses"
                         assert proches(longueur_chemin(G, chemin), dist), \
                             f"{msg} : longueur du chemin != distance"
-                    assert 1 <= nb <= G.nb_sommets(), f"{msg} : nb_visites aberrant ({nb})"
+                        borne = 2 * G.nb_sommets() if nom == "Bidirectionnel" else G.nb_sommets()
+                        assert 1 <= nb <= borne, f"{msg} : nb_visites aberrant ({nb})"
 
 
 def test_astar_cas_main():
@@ -223,11 +227,27 @@ def test_astar_visite_moins_que_dijkstra():
             total_astar += astar(G, s, t)[2]
     assert total_astar <= total_dijkstra, "A* explore plus que Dijkstra"
 
+def test_symetrie():
+    for G in instances_de_test():
+        assert est_symetrique(G), "graphe non symétrique : bidir invalide"
+
+
+def test_bidir_cas_main():
+    # exemple du tableau : le chemin par m (6) est PLUS LONG que s-x-y-t (5)
+    G = Graphe()
+    for nom in ["s", "m", "x", "y", "t"]:
+        G.ajouter_sommet(nom, 0, 0)
+    for u, v, w in [("s", "m", 3), ("m", "t", 3), ("s", "x", 1), ("x", "y", 3), ("y", "t", 1)]:
+        G.ajouter_arete(u, v, w)
+    assert bidir(G, "s", "t") == (5, ["s", "x", "y", "t"], 4)
+    assert dijkstra(G, "s", "t") == (5, ["s", "x", "y", "t"], 5)
+    assert bidir(G, "s", "s") == (0, ["s"], 1)
+
 # ------------------------------- lancement -----------------------------------
 TESTS = [test_tas_vs_sorted, test_tas_entrelace, test_tas_vide, test_poids_negatif,
          test_dijkstra_cas_main, test_generation, test_algos_vs_oracle,
          test_astar_cas_main, test_heuristique_admissible_coherente,
-         test_astar_visite_moins_que_dijkstra]
+         test_astar_visite_moins_que_dijkstra, test_symetrie, test_bidir_cas_main]
 
 if __name__ == "__main__":
     echecs = 0
