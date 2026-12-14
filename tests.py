@@ -14,6 +14,8 @@ from graph import Graphe
 from heap import TasMin
 from dijkstra import dijkstra, INF
 from generate import grille, geometrique, plus_grande_composante, poids_admissibles
+from astar import astar
+ALGOS = {"Dijkstra": dijkstra, "A*": astar}   # test_algos_vs_oracle vérifie maintenant A* aussi
 
 EPS = 1e-9   # tolérance : les sommes de flottants dépendent de l'ordre des additions
 
@@ -182,9 +184,50 @@ def test_algos_vs_oracle():
                     assert 1 <= nb <= G.nb_sommets(), f"{msg} : nb_visites aberrant ({nb})"
 
 
+def test_astar_cas_main():
+    # graphe de l'exemple : A* visite 3 sommets, Dijkstra 5
+    G = Graphe()
+    for nom, x, y in [("S", 0, 0), ("P", 2, 0), ("T", 4, 0), ("U", 0, 2), ("V", 0, -2)]:
+        G.ajouter_sommet(nom, x, y)
+    for u, v in [("S", "P"), ("P", "T"), ("S", "U"), ("S", "V")]:
+        G.ajouter_arete(u, v, 2)
+    assert astar(G, "S", "T") == (4, ["S", "P", "T"], 3)
+    assert dijkstra(G, "S", "T") == (4, ["S", "P", "T"], 5)
+    assert astar(G, "S", "S") == (0, ["S"], 1)           # s = t
+    assert astar(G, "T", "U")[0] == 6                     # T-P-S-U = 2+2+2
+
+
+def test_heuristique_admissible_coherente():
+    # vérification expérimentale des propriétés 1 et 2 sur les instances de test
+    for G in instances_de_test():
+        for s in G.sommets():
+            ref = bellman_ford(G, s)
+            for t in G.sommets():
+                if ref[t] < INF:        # admissible : h(s) <= distance réelle s -> t
+                    assert G.distance_vol_oiseau(s, t) <= ref[t] + EPS
+        for u in G.sommets():           # cohérente : h(u) <= w + h(v), pour toute cible t
+            for v, w in G.voisins(u):
+                for t in G.sommets():
+                    assert (G.distance_vol_oiseau(u, t)
+                            <= w + G.distance_vol_oiseau(v, t) + EPS)
+
+
+def test_astar_visite_moins_que_dijkstra():
+    rng = random.Random(2)
+    total_dijkstra = total_astar = 0
+    for G in instances_de_test():
+        comp = plus_grande_composante(G)
+        for _ in range(30):
+            s, t = rng.choice(comp), rng.choice(comp)
+            total_dijkstra += dijkstra(G, s, t)[2]
+            total_astar += astar(G, s, t)[2]
+    assert total_astar <= total_dijkstra, "A* explore plus que Dijkstra"
+
 # ------------------------------- lancement -----------------------------------
 TESTS = [test_tas_vs_sorted, test_tas_entrelace, test_tas_vide, test_poids_negatif,
-         test_dijkstra_cas_main, test_generation, test_algos_vs_oracle]
+         test_dijkstra_cas_main, test_generation, test_algos_vs_oracle,
+         test_astar_cas_main, test_heuristique_admissible_coherente,
+         test_astar_visite_moins_que_dijkstra]
 
 if __name__ == "__main__":
     echecs = 0
