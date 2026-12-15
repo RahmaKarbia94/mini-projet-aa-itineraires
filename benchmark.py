@@ -48,6 +48,7 @@ CONFIG_RAPIDE = {
 
 # ------------------------------- statistiques --------------------------------
 def moyenne(valeurs):
+    """Moyenne arithmétique d'une liste non vide."""
     return sum(valeurs) / len(valeurs)
 
 
@@ -140,6 +141,7 @@ def experience(famille, parametres, fabrique, cfg, rng):
 
 # ------------------------------ sorties --------------------------------------
 def ecrire_csv(lignes, dossier):
+    """Écrit toutes les lignes de résultats dans dossier/resultats.csv (UTF-8)."""
     os.makedirs(dossier, exist_ok=True)                      # crée le dossier au besoin
     chemin = os.path.join(dossier, "resultats.csv")
     with open(chemin, "w", newline="", encoding="utf-8") as f:

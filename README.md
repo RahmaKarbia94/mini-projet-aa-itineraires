@@ -1,4 +1,3 @@
-# mini-projet-aa-itineraires
 # Calcul d'itinéraires dans un réseau routier
 
 Mini-projet d'Algorithmique avancée, Mastère GTM1, ENISO, 2026-2027.
@@ -25,20 +24,26 @@ Contrainte respectée : aucune bibliothèque d'algorithmique de graphes
 | `generate.py` | Grilles avec obstacles, graphes géométriques aléatoires |
 | `tests.py` | Tests automatiques (12 tests) |
 | `benchmark.py` | Mesures (sommets visités, temps par requête) et courbes |
-| `results/` | `resultats.csv` et courbes PNG produits par `benchmark.py` |
+| `analyse_bidir.py` | Analyse : pourquoi le bidirectionnel visite ~65-70 % des sommets de Dijkstra et non 50 % |
+| `results/` | `resultats.csv`, courbes PNG (`benchmark.py`), `analyse_bidir.txt` (`analyse_bidir.py`) |
+| `requirements.txt` | `matplotlib` (courbes uniquement) |
+
 | `requirements.txt` | `matplotlib` (courbes uniquement) |
 
 ## Installation et utilisation
 
-Python 3.8 ou plus récent.
+Testé avec Python 3.12 (syntaxe compatible avec Python 3.8 et plus).
 
 ```bash
-git clone <url-du-depot> && cd mini-projet-aa-itineraires
+git clone https://github.com/RahmaKarbia94/mini-projet-aa-itineraires
+cd mini-projet-aa-itineraires
 pip install -r requirements.txt     # uniquement pour les courbes
 
 python tests.py                     # attendu : 12/12 tests réussis
 python benchmark.py --rapide        # vérification en quelques secondes (results_rapide/)
 python benchmark.py                 # mesures complètes (results/), quelques minutes
+python benchmark.py --courbes        # retrace les courbes depuis results/resultats.csv (sans remesurer)
+python analyse_bidir.py             # analyse du rapport de visites du bidirectionnel
 ```
 
 Chaque module contient une démonstration (`python dijkstra.py`, `python astar.py`,
@@ -98,11 +103,16 @@ temps varient légèrement selon la machine.
 ## Résultats
 
 Résultats complets : `results/resultats.csv` ; courbes : `results/courbes_*.png`.
-Extrait (*à remplir avec ta propre exécution ; machine : [processeur, RAM, version de Python]*) :
+Extrait (Windows, Python 3.12 ; 100 requêtes par instance ; visites = moyenne, temps = médiane) :
 
 | Famille | V | Algorithme | Visites (moy.) | Temps médian (ms) |
 |---|---|---|---|---|
-| … | … | … | … | … |
+| Grille (20 % d'obstacles) | 20495 | Dijkstra | 10329.5 | 24.87 |
+| | | A\* | 3558.2 | 8.55 |
+| | | Bidirectionnel | 6799.3 | 17.62 |
+| Géométrique (degré ≈ 8) | 20000 | Dijkstra | 9688.9 | 38.80 |
+| | | A\* | 2405.9 | 10.29 |
+| | | Bidirectionnel | 6624.2 | 33.84 |
 
 ## Limites
 

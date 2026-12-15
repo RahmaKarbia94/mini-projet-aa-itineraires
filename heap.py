@@ -12,7 +12,7 @@
 
 
 class TasMin:
-    """Tas binaire min implémenté à la main (sans heapq)."""
+    """Tas binaire min implémenté à la main (sans bibliothèque)."""
 
     def __init__(self):
         self.t = []                    # tableau du tas, initialement vide

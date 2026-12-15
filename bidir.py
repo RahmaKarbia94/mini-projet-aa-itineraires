@@ -26,8 +26,10 @@ def est_symetrique(G):
     return True
 
 
-def bidir(G, s, t):
-    """Plus court chemin de s à t par Dijkstra bidirectionnel (G symétrique)."""
+def bidir(G, s, t, details=None):
+    """Plus court chemin de s à t par Dijkstra bidirectionnel (G symétrique).
+    details (facultatif) : dictionnaire rempli avec les ensembles de sommets visités
+    par chaque recherche (clés "avant" et "arriere"), pour analyse_bidir.py."""
     if s == t:
         return 0, [s], 1                     # cas trivial, même convention que Dijkstra
 
@@ -74,6 +76,8 @@ def bidir(G, s, t):
                 F[i].inserer((nd, v))
 
     nb = len(vis[0]) + len(vis[1])           # sommets visités, les deux recherches ensemble
+    if details is not None:                  # sortie facultative, utilisée par analyse_bidir.py
+        details["avant"], details["arriere"] = vis[0], vis[1]
     if mu == INF:
         return INF, [], nb                   # t inaccessible depuis s
 
