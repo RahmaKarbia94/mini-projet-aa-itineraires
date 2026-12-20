@@ -1,13 +1,3 @@
-# =============================================================================
-# tests.py : tests automatiques du projet. Lancer : python tests.py
-# -----------------------------------------------------------------------------
-# - tas binaire contre sorted() ;
-# - Dijkstra sur les cas à la main (tableau de déroulement du cours) ;
-# - chaque algorithme (dictionnaire ALGOS) contre l'oracle Bellman-Ford sur
-#   TOUTES les paires (s, t) de petits graphes (grilles et graphes géométriques).
-# Chaque test lève AssertionError s'il échoue. Code de sortie 0 = tout est correct.
-# =============================================================================
-
 import random
 
 from graph import Graphe
@@ -22,8 +12,6 @@ ALGOS = {"Dijkstra": dijkstra, "A*": astar, "Bidirectionnel": bidir}
 
 EPS = 1e-9   # tolérance : les sommes de flottants dépendent de l'ordre des additions
 
-# Algorithmes testés : nom -> fonction algo(G, s, t) -> (distance, chemin, nb_visites)
-# (on ajoutera "A*" et "Bidirectionnel" quand ils seront écrits)
 ALGOS = {"Dijkstra": dijkstra}
 
 
@@ -141,7 +129,7 @@ def test_poids_negatif():
 
 
 def test_dijkstra_cas_main():
-    # graphe du tableau de déroulement : A->B 4, A->C 1, C->B 2, B->D 1, C->D 5, D->E 3
+    # graphe du tableau de déroulement 
     G = Graphe()
     for nom in "ABCDE":
         G.ajouter_sommet(nom, 0, 0)
@@ -149,8 +137,8 @@ def test_dijkstra_cas_main():
                     ("B", "D", 1), ("C", "D", 5), ("D", "E", 3)]:
         G.ajouter_arc(u, v, w)
     assert dijkstra(G, "A", "E") == (7, ["A", "C", "B", "D", "E"], 5)
-    assert dijkstra(G, "E", "A") == (INF, [], 1)     # E n'a aucun arc sortant
-    assert dijkstra(G, "A", "A") == (0, ["A"], 1)    # s = t
+    assert dijkstra(G, "E", "A") == (INF, [], 1)     
+    assert dijkstra(G, "A", "A") == (0, ["A"], 1)    
 
 
 def test_generation():
@@ -197,8 +185,8 @@ def test_astar_cas_main():
         G.ajouter_arete(u, v, 2)
     assert astar(G, "S", "T") == (4, ["S", "P", "T"], 3)
     assert dijkstra(G, "S", "T") == (4, ["S", "P", "T"], 5)
-    assert astar(G, "S", "S") == (0, ["S"], 1)           # s = t
-    assert astar(G, "T", "U")[0] == 6                     # T-P-S-U = 2+2+2
+    assert astar(G, "S", "S") == (0, ["S"], 1)           
+    assert astar(G, "T", "U")[0] == 6                     
 
 
 def test_heuristique_admissible_coherente():
@@ -207,9 +195,9 @@ def test_heuristique_admissible_coherente():
         for s in G.sommets():
             ref = bellman_ford(G, s)
             for t in G.sommets():
-                if ref[t] < INF:        # admissible : h(s) <= distance réelle s -> t
+                if ref[t] < INF:        # admissible : h(s) <= distance réelle 
                     assert G.distance_vol_oiseau(s, t) <= ref[t] + EPS
-        for u in G.sommets():           # cohérente : h(u) <= w + h(v), pour toute cible t
+        for u in G.sommets():           # cohérente : h(u) <= w + h(v)
             for v, w in G.voisins(u):
                 for t in G.sommets():
                     assert (G.distance_vol_oiseau(u, t)
@@ -259,4 +247,4 @@ if __name__ == "__main__":
             echecs += 1
             print("ÉCHEC ", test.__name__, "->", erreur)
     print(f"\n{len(TESTS) - echecs}/{len(TESTS)} tests réussis")
-    raise SystemExit(1 if echecs else 0)       # code 1 si au moins un échec
+    raise SystemExit(1 if echecs else 0)      
