@@ -1,21 +1,9 @@
-# =============================================================================
-# generate.py : génération d'instances reproductibles de réseaux routiers
-# -----------------------------------------------------------------------------
-# Deux familles :
-#   - grille(n, p_obstacle, graine)         : damier n x n avec obstacles
-#   - geometrique(n, degre_moyen, graine)   : points aléatoires reliés s'ils sont proches
-# Règle fondamentale : poids de l'arc (u, v) = distance_vol_oiseau(u, v) * facteur,
-# avec facteur >= 1. Donc poids >= distance euclidienne, ce qui rend l'heuristique
-# de A* admissible ET cohérente.
-# Reproductibilité : même graine => même graphe (générateur local random.Random).
-# =============================================================================
-
 import math
 import random
 
 from graph import Graphe
 
-FACTEUR_MAX = 1.3   # surcoût maximal d'un tronçon (trafic, feux, virages)
+FACTEUR_MAX = 1.3   # surcoût maximal d'un tronçon 
 
 
 def _poids(G, u, v, rng):
@@ -38,11 +26,11 @@ def grille(n, p_obstacle=0.2, graine=0):
         for j in range(n):
             if rng.random() >= p_obstacle:
                 u = i * n + j            # identifiant unique de la case (i, j)
-                G.ajouter_sommet(u, j, i)    # x = colonne, y = ligne
+                G.ajouter_sommet(u, j, i)   
                 libres.add(u)
 
     # 2) arêtes : chaque case libre est reliée à droite et en bas si libres
-    #    (ajouter_arete crée les deux sens, donc pas besoin de regarder gauche/haut)
+    
     for i in range(n):
         for j in range(n):
             u = i * n + j
@@ -105,7 +93,7 @@ def plus_grande_composante(G):
         while pile:
             x = pile.pop()               # on dépile un sommet
             comp.append(x)
-            for y, _ in G.voisins(x):    # le poids ne sert pas ici
+            for y, _ in G.voisins(x):    
                 if y not in vus:
                     vus.add(y)
                     pile.append(y)
