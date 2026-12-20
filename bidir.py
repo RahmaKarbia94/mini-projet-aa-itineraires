@@ -90,7 +90,7 @@ def bidir(G, s, t, details=None):
 
 
 # -----------------------------------------------------------------------------
-# Démonstration : python bidir.py   (reproduit le tableau de déroulement)
+# Démonstration : python bidir.py   
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
     from graph import Graphe
@@ -101,5 +101,5 @@ if __name__ == "__main__":
         G.ajouter_sommet(nom, 0, 0)          # coordonnées sans importance pour Dijkstra
     for u, v, w in [("s", "m", 3), ("m", "t", 3), ("s", "x", 1), ("x", "y", 3), ("y", "t", 1)]:
         G.ajouter_arete(u, v, w)
-    print("Bidirectionnel:", bidir(G, "s", "t"))     # (5, ['s', 'x', 'y', 't'], 4)
-    print("Dijkstra      :", dijkstra(G, "s", "t"))  # (5, ['s', 'x', 'y', 't'], 5)
+    print("Bidirectionnel:", bidir(G, "s", "t"))     
+    print("Dijkstra      :", dijkstra(G, "s", "t"))  
