@@ -1,12 +1,3 @@
-# =============================================================================
-# analyse_bidir.py : pourquoi le bidirectionnel visite-t-il ~65-70 % des sommets
-# de Dijkstra, et non 50 % (argument des deux disques de rayon delta/2) ?
-# On teste deux hypothèses sur des instances fixées (graines fixées) :
-#   H-a : des sommets seraient visités par les DEUX recherches (donc comptés 2 fois) ;
-#   H-b : le rapport dépend de la distance s-t (effet de bord du domaine).
-# Lancer : python analyse_bidir.py      (écrit aussi results/analyse_bidir.txt)
-# =============================================================================
-
 import os
 import random
 
@@ -67,4 +58,4 @@ if __name__ == "__main__":
     print(texte)
     os.makedirs("results", exist_ok=True)
     with open(os.path.join("results", "analyse_bidir.txt"), "w", encoding="utf-8") as f:
-        f.write(texte + "\n")                     # encodage UTF-8 explicite (évite l'UTF-16 de PowerShell)
+        f.write(texte + "\n")                     
