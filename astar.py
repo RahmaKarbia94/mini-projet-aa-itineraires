@@ -1,22 +1,10 @@
-# =============================================================================
-# astar.py : plus court chemin par A* (heuristique = distance à vol d'oiseau)
-# -----------------------------------------------------------------------------
-# Même interface que dijkstra : astar(G, s, t) -> (distance, chemin, nb_visites)
-# Différence avec Dijkstra : la file est ordonnée par f(u) = d(u) + h(u), où
-#   h(u) = distance euclidienne de u à t (estimation du reste du trajet).
-# Hypothèse (garantie par generate.py) : poids de chaque arc >= distance à vol
-# d'oiseau. Alors h est ADMISSIBLE et COHÉRENTE : un sommet visité a déjà sa
-# distance définitive, on ne le rouvre jamais.
-# Complexité au pire : O((V + E) log V), comme Dijkstra (h coûte O(1)).
-# =============================================================================
-
 from heap import TasMin
 from dijkstra import INF, reconstruire_chemin
 
 
 def astar(G, s, t):
     """Plus court chemin de s à t dans G (poids >= distance à vol d'oiseau)."""
-    d = {s: 0}            # d[v] : meilleure distance connue de s à v (g dans la littérature)
+    d = {s: 0}            # d[v] : meilleure distance connue de s à v 
     pred = {}             # pred[v] : sommet précédent sur le meilleur chemin connu
     visites = set()       # sommets visités = distance définitive
     F = TasMin()          # file de priorité des couples (f, sommet)
