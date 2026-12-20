@@ -1,15 +1,4 @@
-# =============================================================================
-# graph.py : modélisation du réseau routier
-# -----------------------------------------------------------------------------
-# Un réseau routier est un graphe orienté pondéré G = (X, U) :
-#   - X : sommets = intersections, chacune avec une position (x, y) ;
-#   - U : arcs = tronçons de route, chacun avec un poids = sa longueur.
-# Représentation : LISTE D'ADJACENCE
-#   adj[u] = [(v1, w1), (v2, w2), ...] signifie : arcs u->v1 (poids w1), u->v2 (poids w2)...
-# Mémoire : O(V + E).  Parcours des voisins de u : O(deg(u)).
-# =============================================================================
-
-import math  # bibliothèque standard : uniquement pour la racine carrée
+import math  
 
 
 class Graphe:
@@ -26,7 +15,7 @@ class Graphe:
         Complexité : O(1)."""
         self.coords[u] = (x, y)        # enregistre la position de u
         self.adj.setdefault(u, [])     # crée la liste de voisins si u est nouveau
-                                       # (sans écraser une liste déjà existante)
+                                       
 
     def ajouter_arc(self, u, v, poids):
         """Ajoute l'arc u -> v de poids donné.
@@ -75,8 +64,8 @@ if __name__ == "__main__":
     G.ajouter_sommet("A", 0, 0)
     G.ajouter_sommet("B", 3, 4)
     G.ajouter_sommet("C", 3, 6)
-    G.ajouter_arete("A", "B", 5)       # A <-> B, longueur 5
-    G.ajouter_arc("B", "C", 2)         # B -> C seulement
-    print(G.adj)                       # {'A': [('B', 5)], 'B': [('A', 5), ('C', 2)], 'C': []}
-    print(G.nb_sommets(), G.nb_arcs()) # 3 3
-    print(G.distance_vol_oiseau("A", "B"))  # 5.0  (triangle 3-4-5)
+    G.ajouter_arete("A", "B", 5)      
+    G.ajouter_arc("B", "C", 2)         
+    print(G.adj)                      
+    print(G.nb_sommets(), G.nb_arcs())
+    print(G.distance_vol_oiseau("A", "B"))  
