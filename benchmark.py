@@ -1,15 +1,3 @@
-# =============================================================================
-# benchmark.py : mesures et courbes (sommets visités, temps par requête)
-# -----------------------------------------------------------------------------
-# Lancer :  python benchmark.py            (mesures complètes, quelques minutes)
-#           python benchmark.py --rapide   (petites instances : vérification rapide)
-# Sorties : results/resultats.csv et courbes PNG (results_rapide/ en mode rapide).
-# Protocole : mêmes couples (s, t) pour tous les algorithmes ; graines fixées ;
-# couples tirés dans la plus grande composante connexe ; temps = meilleur de
-# REPETITIONS essais par requête, puis médiane sur les requêtes ; les distances
-# des trois algorithmes sont comparées à chaque requête.
-# =============================================================================
-
 import csv
 import os
 import random
@@ -21,7 +9,7 @@ from dijkstra import dijkstra
 from astar import astar
 from bidir import bidir
 
-# Algorithmes comparés (l'ordre fixe l'ordre des lignes et des courbes)
+# Algorithmes comparés 
 ALGOS = {"Dijkstra": dijkstra, "A*": astar, "Bidirectionnel": bidir}
 
 GRAINE = 2026          # graine de base : même résultat à chaque exécution
@@ -29,12 +17,12 @@ P_OBSTACLES = 0.2      # taux d'obstacles des grilles des expériences 1
 DEGRE_MOYEN = 8        # degré moyen des graphes géométriques
 
 CONFIG_COMPLETE = {
-    "grille": [20, 40, 80, 120, 160],                 # côté n : V ~ 0,8 n^2
+    "grille": [20, 40, 80, 120, 160],                 
     "geometrique": [500, 1000, 2000, 5000, 10000, 20000],
-    "obstacles_n": 100,                               # côté de la grille de l'expérience 3
+    "obstacles_n": 100,                              
     "obstacles_p": [0.0, 0.1, 0.2, 0.3, 0.35],
-    "requetes": 100,                                  # couples (s, t) par instance
-    "repetitions": 3,                                 # essais par requête (on garde le meilleur)
+    "requetes": 100,                                  
+    "repetitions": 3,                                
 }
 CONFIG_RAPIDE = {
     "grille": [10, 20, 40],
@@ -82,16 +70,16 @@ def mesurer(G, couples, repetitions):
         distances = {}
         for nom, algo in ALGOS.items():
             meilleur = float("inf")
-            for _ in range(repetitions):             # on garde le meilleur temps :
-                debut = time.perf_counter()          # le minimum est le moins perturbé
-                dist, _chemin, nb = algo(G, s, t)    # par le système d'exploitation
+            for _ in range(repetitions):             
+                debut = time.perf_counter()          
+                dist, _chemin, nb = algo(G, s, t)    
                 duree = time.perf_counter() - debut
                 if duree < meilleur:
                     meilleur = duree
-            res[nom]["visites"].append(nb)           # nb ne dépend pas de la répétition
+            res[nom]["visites"].append(nb)           
             res[nom]["temps"].append(meilleur * 1000)  # secondes -> millisecondes
             distances[nom] = dist
-        # garde-fou : un benchmark ne doit jamais mesurer un algorithme faux
+        
         ref = distances["Dijkstra"]
         for nom, dist in distances.items():
             assert abs(dist - ref) <= 1e-9 * max(1.0, ref), \
@@ -142,7 +130,7 @@ def experience(famille, parametres, fabrique, cfg, rng):
 # ------------------------------ sorties --------------------------------------
 def ecrire_csv(lignes, dossier):
     """Écrit toutes les lignes de résultats dans dossier/resultats.csv (UTF-8)."""
-    os.makedirs(dossier, exist_ok=True)                      # crée le dossier au besoin
+    os.makedirs(dossier, exist_ok=True)                     
     chemin = os.path.join(dossier, "resultats.csv")
     with open(chemin, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(lignes[0].keys()))
@@ -155,7 +143,7 @@ def tracer(lignes, dossier):
     """Courbes en échelle log-log (V en abscisse), plus la courbe des obstacles."""
     try:
         import matplotlib
-        matplotlib.use("Agg")                                # pas de fenêtre : on écrit des PNG
+        matplotlib.use("Agg")                                
         import matplotlib.pyplot as plt
     except ImportError:
         print("matplotlib absent : courbes non tracées (pip install matplotlib)")
