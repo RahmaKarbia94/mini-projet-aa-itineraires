@@ -1,16 +1,3 @@
-# =============================================================================
-# heap.py : tas binaire min (file de priorité)
-# -----------------------------------------------------------------------------
-# Un tas binaire min est un arbre binaire quasi complet stocké dans un tableau t
-# (indices depuis 0). Pour le nœud d'indice i :
-#   parent : (i - 1) // 2      enfant gauche : 2i + 1      enfant droit : 2i + 2
-# Propriété du tas : chaque nœud <= ses deux enfants, donc le MINIMUM est t[0].
-# Hauteur = floor(log2 n)  =>  inserer et extraire_min en O(log n).
-# Les éléments sont des tuples (distance, sommet) : Python les compare
-# dans l'ordre lexicographique (d'abord la distance, puis le sommet en cas d'égalité).
-# =============================================================================
-
-
 class TasMin:
     """Tas binaire min implémenté à la main (sans bibliothèque)."""
 
@@ -59,7 +46,7 @@ class TasMin:
                 self.t[i], self.t[p] = self.t[p], self.t[i]  # échange
                 i = p                          # on continue depuis la place du parent
             else:
-                break                          # parent <= enfant : propriété rétablie
+                break                          
 
     def _descendre(self, i):
         """Descend l'élément d'indice i vers son plus petit enfant tant qu'il
@@ -80,14 +67,14 @@ class TasMin:
 
 
 # -----------------------------------------------------------------------------
-# Démonstration : python heap.py  (reproduit le tableau de déroulement du cours)
+# Démonstration : python heap.py  
 # -----------------------------------------------------------------------------
 if __name__ == "__main__":
     T = TasMin()
     for e in [1, 3, 2, 7, 4]:
         T.inserer(e)
-    print(T.t)                  # [1, 3, 2, 7, 4]
+    print(T.t)                 
     T.inserer(0)
-    print(T.t)                  # [0, 3, 1, 7, 4, 2]
-    print(T.extraire_min())     # 0
-    print(T.t)                  # [1, 3, 2, 7, 4]
+    print(T.t)                  
+    print(T.extraire_min())     
+    print(T.t)                  
